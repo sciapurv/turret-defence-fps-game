@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Turret Defense FPS Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="hud">
+    <div id="topbar">
+      <div class="pill">Credits: <span id="credits">0</span></div>
+      <div class="pill">Wave: <span id="wave">1</span></div>
+      <div class="pill">Enemies: <span id="enemies">0</span></div>
+      <div class="pill">Turrets: <span id="turrets">0</span></div>
+      <div class="pill">Kills: <span id="kills">0</span></div>
+      <div class="pill">Score: <span id="score">0</span></div>
+      <div class="pill">Base Health: <span id="baseHealth">100</span></div>
+      <div class="pill">FPS: <span id="fps">0</span></div>
+      <div class="pill">Build: <span id="selectedTypeLabel">Machine Gun</span></div>
+    </div>
+
+    <div id="hudActions">
+      <button id="settingsBtn" class="smallBtn">Settings</button>
+      <button id="upgradeBtn" class="smallBtn">Upgrade Turret</button>
+      <button id="pauseBtn" class="smallBtn">Pause</button>
+    </div>
+
+    <div id="message"></div>
+
+    <div id="help">
+      WASD move · Mouse look · Double Space fly toggle · Hold Space up · Hold Shift down · Left click place turret · Right click remove turret · E select turret · U upgrade the selected turret · 1/2/3 turret type · ESC pause
+    </div>
+
+    <canvas id="minimap" width="180" height="180"></canvas>
+
+    <div id="selectionPanel" class="panel mini hidden">
+      <div>Selected turret: <span id="selName">None</span></div>
+      <div>Level: <span id="selLevel">-</span></div>
+      <div>Type: <span id="selType">-</span></div>
+      <div>Range: <span id="selRange">-</span></div>
+      <div>Damage: <span id="selDamage">-</span></div>
+      <div>Fire rate: <span id="selFireRate">-</span></div>
+      <div>Upgrade cost: <span id="selUpgradeCost">-</span></div>
+    </div>
+
+    <div id="turretPicker" class="panel mini">
+      <button class="picker active" data-turret="mg">1 · Machine Gun</button>
+      <button class="picker" data-turret="sniper">2 · Sniper</button>
+      <button class="picker" data-turret="laser">3 · Laser</button>
+    </div>
+  </div>
+
+  <div id="overlay" class="visible">
+    <div class="panel main">
+      <h1>Turret Defense FPS Game</h1>
+      <p>Made By @sciapurv</p>
+      <div class="row">
+        <button id="startBtn">Start Game</button>
+        <button id="overlaySettingsBtn">Settings</button>
+      </div>
+      <p class="small">Build turrets, survive the waves, upgrade your defenses.</p>
+    </div>
+  </div>
+
+  <div id="pauseMenu" class="hidden">
+    <div class="panel main">
+      <h2>Paused</h2>
+      <p>Press ESC to resume.</p>
+      <div class="row">
+        <button id="resumeBtn">Resume</button>
+        <button id="pauseSettingsBtn">Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="gameOver" class="hidden">
+    <div class="panel main">
+      <h2>Game Over</h2>
+      <p>Your base was destroyed.</p>
+      <button id="restartBtn">Restart</button>
+    </div>
+  </div>
+
+  <div id="settingsPanel" class="hidden">
+    <div class="panel settings">
+      <h2>Settings</h2>
+
+      <label>Player speed <span id="playerSpeedVal"></span></label>
+      <input id="playerSpeed" type="range" min="6" max="100" step="0.5" />
+
+      <label>Enemy speed <span id="enemySpeedVal"></span></label>
+      <input id="enemySpeed" type="range" min="0.5" max="4" step="0.1" />
+
+      <label>Enemy spawn rate <span id="spawnRateVal"></span></label>
+      <input id="spawnRate" type="range" min="0.5" max="3" step="0.1" />
+
+      <label>Turret range <span id="turretRangeVal"></span></label>
+      <input id="turretRange" type="range" min="0.6" max="2.0" step="0.05" />
+
+      <label>Turret fire rate <span id="turretFireRateVal"></span></label>
+      <input id="turretFireRate" type="range" min="0.5" max="2.0" step="0.05" />
+
+      <label>Turret cost <span id="turretCostVal"></span></label>
+      <input id="turretCost" type="range" min="0.5" max="2.0" step="0.05" />
+
+      <label>Shadows</label>
+      <label class="toggle"><input id="shadows" type="checkbox" /> Enable shadows</label>
+
+      <div class="row">
+        <button id="saveSettingsBtn">Save</button>
+        <button id="closeSettingsBtn">Close</button>
+      </div>
+      <p class="small">Settings save automatically in your browser.</p>
+    </div>
+  </div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
